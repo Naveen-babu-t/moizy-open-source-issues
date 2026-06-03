@@ -27,9 +27,12 @@ event-emitter/
 ├── EventEmitter.js
 ├── README.md
 ├── examples/
-│   └── eventEmitterExample.js
+│   ├── basicUsage.js
+│   ├── onceExample.js
+│   └── clearExample.js
 └── tests/
-    └── eventEmitter.test.js
+    ├── eventEmitter.test.js
+    └── edgeCases.test.js
 ```
 
 ---
@@ -103,7 +106,29 @@ emitter.emit('welcome', 'Naveen');
 emitter.emit('welcome', 'Naveen');
 ```
 
+Output:
+
+```text
+Welcome Naveen
+```
+
 The listener runs only once.
+
+---
+
+## Clearing Listeners
+
+Clear listeners for one event:
+
+```javascript
+emitter.clear('login');
+```
+
+Clear all listeners:
+
+```javascript
+emitter.clear();
+```
 
 ---
 
@@ -150,20 +175,38 @@ Clears listeners for a specific event. If no event is provided, all listeners ar
 
 ## Testing
 
-Run:
+Run the main behavior test:
 
 ```bash
 node event-emitter/tests/eventEmitter.test.js
 ```
 
----
-
-## Example
-
-Run:
+Run the edge-case test:
 
 ```bash
-node event-emitter/examples/eventEmitterExample.js
+node event-emitter/tests/edgeCases.test.js
+```
+
+---
+
+## Examples
+
+Run the basic usage example:
+
+```bash
+node event-emitter/examples/basicUsage.js
+```
+
+Run the one-time listener example:
+
+```bash
+node event-emitter/examples/onceExample.js
+```
+
+Run the clear listeners example:
+
+```bash
+node event-emitter/examples/clearExample.js
 ```
 
 ---
@@ -174,3 +217,4 @@ node event-emitter/examples/eventEmitterExample.js
 - Built with vanilla JavaScript
 - No external dependencies
 - Beginner-friendly implementation
+- Designed to demonstrate event-driven programming concepts

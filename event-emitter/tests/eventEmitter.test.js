@@ -34,8 +34,6 @@ emitter.emit('onlyOnce');
 
 console.log(emitter.listeners('login').length);
 
-emitter.emit('unknown-event');
-
 emitter.clear('login');
 
 console.log(emitter.listeners('login').length);
